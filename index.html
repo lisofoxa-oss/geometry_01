@@ -139,7 +139,46 @@
     background: var(--accent);
     color: var(--paper);
   }
+  
+  /* ————— Навигация по модулям ————— */
+  .module-nav {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .mod-pill {
+    flex: 1;
+    padding: 0.55rem 0.4rem;
+    background: var(--paper-dim);
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    transition: all 0.15s;
+  }
+  .mod-pill.active {
+    background: var(--accent);
+    color: var(--paper);
+    border-color: var(--accent);
+  }
+  .mod-pill.active .mod-num { color: var(--gold); }
+  .mod-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--warm);
+  }
+  .mod-name {
+    font-size: 0.68rem;
+    line-height: 1.15;
+    font-weight: 500;
+  }
 
+  
   /* ————— Секции ————— */
   main { padding-bottom: 3rem; }
 
@@ -583,6 +622,37 @@
     color: var(--ink-faint);
   }
 
+  .next-module {
+  display: block;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+  text-align: left;
+  transition: transform 0.15s;
+}
+  
+  .next-module:active { transform: scale(0.98); }
+  .nm-label {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--warm);
+    font-size: 0.85rem;
+    margin-bottom: 0.2rem;
+  }
+  .nm-title {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .nm-title em { color: var(--accent); }
+
   /* ————— Desktop — деликатный апгрейд ————— */
   @media (min-width: 640px) {
     .hero { padding: 4rem 2rem 3rem; }
@@ -598,6 +668,21 @@
 <body>
 
 <header class="hero">
+  <nav class="module-nav">
+    <a href="https://lisofoxa-oss.github.io/geometry_01/" class="mod-pill active">
+      <span class="mod-num">01</span>
+      <span class="mod-name">Прави и равнини</span>
+    </a>
+    <a href="https://lisofoxa-oss.github.io/geometry_02/" class="mod-pill">
+      <span class="mod-num">02</span>
+      <span class="mod-name">Перпендикулярност</span>
+    </a>
+    <a href="https://lisofoxa-oss.github.io/geometry_03/" class="mod-pill">
+      <span class="mod-num">03</span>
+      <span class="mod-name">Двустенни ъгли</span>
+    </a>
+  </nav>
+  
   <p class="eyebrow">Стереометрия · Модул 1 от 3</p>
   <h1>Прави и равнини <em>в пространството</em></h1>
   <p class="subtitle">Взаимно положение · Ъгли · Критерии за успоредност</p>
@@ -791,7 +876,10 @@
 </main>
 
 <footer>
-  <p class="next-up">Следва Модул 2 —<br><em>Перпендикулярност и проекции.</em></p>
+  <a href="https://lisofoxa-oss.github.io/geometry_02/" class="next-module">
+    <span class="nm-label">Следва →</span>
+    <span class="nm-title">Модул 02 · <em>Перпендикулярност и проекции</em></span>
+  </a>
   <p class="progress">● ○ ○  ·  1 от 3</p>
   <p class="heart">за Алиса · петък е близо · ти можеш</p>
 </footer>
