@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#F8F3E7">
+<title>Стереометрия · Модул 1 · Прави и равнини</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ————— Основа ————— */
+  :root {
+    --paper: #F8F3E7;
+    --paper-dim: #EFE7D3;
+    --ink: #1A1918;
+    --ink-soft: #4E4843;
+    --ink-faint: #8A8278;
+    --accent: #2D5D5A;
+    --accent-light: #6C9691;
+    --warm: #B8512E;
+    --gold: #C89B3C;
+    --line: rgba(26, 25, 24, 0.12);
+    --line-strong: rgba(26, 25, 24, 0.28);
+    --card: #FDFAF1;
+    --shadow: 0 1px 2px rgba(26, 25, 24, 0.04), 0 8px 24px rgba(26, 25, 24, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Зернистая текстура на фоне */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 30%, rgba(45, 93, 90, 0.04) 0%, transparent 40%),
+                      radial-gradient(circle at 80% 70%, rgba(184, 81, 46, 0.03) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  main, header, footer { position: relative; z-index: 1; }
+
+  /* ————— Типографика ————— */
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  h1 { font-size: 2.4rem; font-weight: 700; }
+  h2 { font-size: 1.8rem; }
+  h3 { font-size: 1.25rem; }
+  h4 { font-size: 1.05rem; font-weight: 600; }
+
+  em { font-style: italic; font-family: 'Fraunces', Georgia, serif; }
+
+  p { margin-bottom: 1em; }
+  p:last-child { margin-bottom: 0; }
+
+  strong { font-weight: 600; color: var(--accent); }
+
+  /* ————— Hero ————— */
+  .hero {
+    padding: 3rem 1.25rem 2rem;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 1.25rem;
+    right: 1.25rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--warm), transparent);
+  }
+
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    margin-bottom: 0.6rem;
+  }
+
+  .hero h1 em {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hero .subtitle {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .chapter-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+
+  .chapter-nav a {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.75rem;
+    background: var(--paper-dim);
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 100px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    transition: all 0.2s;
+  }
+
+  .chapter-nav a:active {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  /* ————— Секции ————— */
+  main { padding-bottom: 3rem; }
+
+  section {
+    padding: 2.5rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  section h2 { margin-bottom: 1.25rem; }
+
+  .lead {
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+  }
+
+  .lead em { color: var(--ink); font-weight: 500; }
+
+  /* ————— Карта-определение ————— */
+  .def-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.15rem;
+    margin: 1.25rem 0;
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--shadow);
+  }
+
+  .def-card .def-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .def-card .def-term {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ————— Карта-теорема ————— */
+  .theorem-card {
+    background: linear-gradient(180deg, #FDFAF1 0%, #F5EDDB 100%);
+    border: 1px solid var(--line);
+    padding: 1.1rem 1.15rem;
+    margin: 1.5rem 0;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .theorem-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--warm);
+  }
+
+  .theorem-label {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 0.5rem;
+  }
+
+  .theorem-body {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .theorem-body em {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ————— Демка ————— */
+  .demo {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin: 1.5rem 0;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .demo-header {
+    padding: 0.75rem 1rem;
+    background: var(--paper-dim);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .demo-header .icon {
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .demo-header .title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .demo-header .hint {
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+
+  .canvas-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #FBF7ED 0%, #F0E7D0 100%);
+    position: relative;
+    touch-action: none;
+  }
+
+  .canvas-wrap canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
+
+  .demo-controls {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.75rem;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .demo-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.6rem 0.5rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .demo-btn.active {
+    background: var(--accent);
+    color: var(--paper);
+    border-color: var(--accent);
+  }
+
+  .demo-info {
+    padding: 0.85rem 1rem;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    min-height: 80px;
+  }
+
+  .demo-info h4 {
+    margin-bottom: 0.3rem;
+    color: var(--accent);
+  }
+
+  .demo-info .pair {
+    display: inline-block;
+    padding: 0.15rem 0.4rem;
+    background: var(--paper-dim);
+    border-radius: 4px;
+    font-family: 'Fraunces', serif;
+    font-size: 0.85rem;
+    margin: 0.1rem 0.15rem 0 0;
+    border: 1px solid var(--line);
+  }
+
+  .demo-info .pair.warm { color: var(--warm); border-color: var(--warm); }
+  .demo-info .pair.gold { color: var(--gold); border-color: var(--gold); }
+
+  /* ————— Таблица ————— */
+  .compare-table {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .compare-table th {
+    background: var(--accent);
+    color: var(--paper);
+    padding: 0.7rem 0.75rem;
+    text-align: left;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+
+  .compare-table td {
+    padding: 0.7rem 0.75rem;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .compare-table td:first-child {
+    font-weight: 600;
+    color: var(--accent);
+    width: 30%;
+  }
+
+  /* ————— Квиз ————— */
+  .quiz {
+    background: linear-gradient(180deg, #FDFAF1 0%, #F5EDDB 100%);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .quiz-progress {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1.25rem;
+  }
+
+  .quiz-dot {
+    flex: 1;
+    height: 4px;
+    background: var(--line-strong);
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+
+  .quiz-dot.done { background: var(--accent); }
+  .quiz-dot.active { background: var(--warm); }
+
+  .quiz-question {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .quiz-option {
+    padding: 0.8rem 1rem;
+    background: var(--paper);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: 'Manrope', sans-serif;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.15s;
+  }
+
+  .quiz-option:active {
+    transform: scale(0.98);
+  }
+
+  .quiz-option.correct {
+    background: #E3EDEB;
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .quiz-option.wrong {
+    background: #F5E1D8;
+    border-color: var(--warm);
+    color: var(--warm);
+    font-weight: 600;
+  }
+
+  .quiz-option:disabled { cursor: default; opacity: 0.7; }
+  .quiz-option.correct, .quiz-option.wrong { opacity: 1; }
+
+  .quiz-feedback {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    background: var(--paper);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    border-left: 3px solid var(--accent);
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; animation: fadeIn 0.3s; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .quiz-next {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 0.85rem;
+    background: var(--accent);
+    color: var(--paper);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: none;
+  }
+
+  .quiz-next.show { display: block; }
+
+  .quiz-result {
+    text-align: center;
+    padding: 1rem 0.5rem;
+  }
+
+  .quiz-result .score {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .quiz-result .score em {
+    font-size: 1.5rem;
+    color: var(--ink-faint);
+    font-weight: 400;
+  }
+
+  .quiz-result .msg {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+
+  .quiz-result button {
+    padding: 0.7rem 1.5rem;
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ————— Акценты и легенды ————— */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.75rem 0;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .legend-color {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+  }
+
+  /* ————— Footer ————— */
+  footer {
+    padding: 2rem 1.25rem 3rem;
+    text-align: center;
+    border-top: 2px solid var(--line);
+    background: var(--paper-dim);
+  }
+
+  footer .next-up {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+
+  footer .progress {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--warm);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  footer .heart {
+    margin-top: 1.5rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+
+  /* ————— Desktop — деликатный апгрейд ————— */
+  @media (min-width: 640px) {
+    .hero { padding: 4rem 2rem 3rem; }
+    .hero h1 { font-size: 3.2rem; }
+    section { padding: 3rem 2rem; }
+    .canvas-wrap { max-height: 450px; aspect-ratio: 4 / 3; }
+    main { max-width: 680px; margin: 0 auto; }
+    header { max-width: 680px; margin: 0 auto; }
+    footer { max-width: 680px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">Стереометрия · Модул 1 от 3</p>
+  <h1>Прави и равнини <em>в пространството</em></h1>
+  <p class="subtitle">Взаимно положение · Ъгли · Критерии за успоредност</p>
+  <nav class="chapter-nav">
+    <a href="#sec1">§1 Две прави</a>
+    <a href="#sec2">§2 Ъгъл</a>
+    <a href="#sec3">§3 Права и равнина</a>
+    <a href="#quiz">Тест</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- §1. Взаимно положение на две прави         -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="sec1">
+  <p class="section-label">§ 1</p>
+  <h2>Взаимно положение на две прави</h2>
+
+  <p class="lead">В <em>планиметрията</em> две прави в една равнина или се пресичат, или са успоредни. Но в <em>пространството</em> се появява трети случай — прави, които не лежат в една равнина.</p>
+
+  <div class="demo" id="demo1">
+    <div class="demo-header">
+      <span class="icon"></span>
+      <span class="title">Куб ABCDA₁B₁C₁D₁</span>
+      <span class="hint">плъзни за завъртане</span>
+    </div>
+    <div class="canvas-wrap"><canvas id="canvas1"></canvas></div>
+    <div class="demo-controls">
+      <button class="demo-btn active" data-type="intersect">Пресичащи се</button>
+      <button class="demo-btn" data-type="parallel">Успоредни</button>
+      <button class="demo-btn" data-type="skew">Кръстосани</button>
+    </div>
+    <div class="demo-info" id="demo1-info">
+      <h4>Пресичащи се прави</h4>
+      <p>Правите <span class="pair warm">AB</span> и <span class="pair gold">BC</span> имат една обща точка — върха <strong>B</strong>. Те лежат в равнината <em>(ABC)</em>.</p>
+    </div>
+  </div>
+
+  <div class="def-card">
+    <div class="def-label">Определение</div>
+    <p><span class="def-term">Пресичащи се прави</span> — две прави, които имат точно една обща точка. Те винаги лежат в една равнина.</p>
+  </div>
+
+  <div class="def-card">
+    <div class="def-label">Определение</div>
+    <p><span class="def-term">Успоредни прави</span> — две прави, които лежат в една равнина и нямат обща точка.</p>
+  </div>
+
+  <div class="def-card">
+    <div class="def-label">Определение</div>
+    <p><span class="def-term">Кръстосани прави</span> — две прави, които не лежат в една равнина. Те нямат обща точка, но <em>не са</em> успоредни.</p>
+  </div>
+
+  <div class="theorem-card">
+    <div class="theorem-label">Теорема 1</div>
+    <p class="theorem-body">През точка, която <em>не лежи</em> на дадена права, минава <em>единствена</em> права, успоредна на дадената.</p>
+  </div>
+
+  <div class="theorem-card">
+    <div class="theorem-label">Теорема 2</div>
+    <p class="theorem-body">Две прави в пространството, които са поотделно <em>успоредни</em> на трета, или съвпадат, или са успоредни помежду си.</p>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr><th>Тип</th><th>Обща точка</th><th>Една равнина?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Пресичащи се</td><td>точно 1</td><td>Да</td></tr>
+      <tr><td>Успоредни</td><td>0</td><td>Да</td></tr>
+      <tr><td>Кръстосани</td><td>0</td><td>Не</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- §2. Ъгъл между две прави                   -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="sec2">
+  <p class="section-label">§ 2</p>
+  <h2>Ъгъл между две прави</h2>
+
+  <p class="lead">При пресичащи се прави ъгълът е лесен за виждане. А при <em>кръстосани</em>? Използваме трик: прекарваме през една точка прави, успоредни на тях.</p>
+
+  <div class="def-card">
+    <div class="def-label">Определение</div>
+    <p><span class="def-term">Ъгъл между две пресичащи се прави</span> — по-малкият от четирите ъгъла, които те образуват. Взима стойности от <strong>0°</strong> до <strong>90°</strong>.</p>
+  </div>
+
+  <div class="demo" id="demo2">
+    <div class="demo-header">
+      <span class="icon"></span>
+      <span class="title">Ъгъл между кръстосани прави</span>
+      <span class="hint">плъзни · натисни</span>
+    </div>
+    <div class="canvas-wrap"><canvas id="canvas2"></canvas></div>
+    <div class="demo-controls">
+      <button class="demo-btn active" data-step="1">1. Двете прави</button>
+      <button class="demo-btn" data-step="2">2. Успоредна</button>
+      <button class="demo-btn" data-step="3">3. Ъгълът</button>
+    </div>
+    <div class="demo-info" id="demo2-info">
+      <h4>Стъпка 1 · Кръстосани прави</h4>
+      <p>Ръбът <span class="pair warm">AB</span> и ръбът <span class="pair gold">CC₁</span> са <em>кръстосани</em> — не лежат в една равнина.</p>
+    </div>
+  </div>
+
+  <div class="def-card">
+    <div class="def-label">Определение</div>
+    <p><span class="def-term">Ъгъл между кръстосани прави</span> <em>p</em> и <em>q</em> — през произволна точка <em>O</em> прекарваме прави <em>m</em> и <em>n</em>, такива че <em>m ∥ p</em> и <em>n ∥ q</em>. Ъгълът между <em>m</em> и <em>n</em> е ъгълът между <em>p</em> и <em>q</em>.</p>
+  </div>
+
+  <div class="def-card">
+    <div class="def-label">Определение</div>
+    <p><span class="def-term">Перпендикулярни прави</span> — две прави в пространството, между които ъгълът е <strong>90°</strong>. Те могат да бъдат <em>пресичащи се</em> или <em>кръстосани</em>.</p>
+  </div>
+
+  <div class="theorem-card">
+    <div class="theorem-label">Важно</div>
+    <p class="theorem-body">Ако две прави са <em>поотделно перпендикулярни</em> на трета, то между тях ъгълът <em>не е</em> задължително 90°. (За разлика от успоредността!)</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- §3. Права и равнина                        -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="sec3">
+  <p class="section-label">§ 3</p>
+  <h2>Взаимно положение на права и равнина</h2>
+
+  <p class="lead">Права и равнина могат да имат <em>две или повече</em>, <em>една</em> или <em>нула</em> общи точки. Всеки случай има свое име.</p>
+
+  <div class="demo" id="demo3">
+    <div class="demo-header">
+      <span class="icon"></span>
+      <span class="title">Права <em>p</em> и равнина <em>λ</em></span>
+      <span class="hint">плъзни</span>
+    </div>
+    <div class="canvas-wrap"><canvas id="canvas3"></canvas></div>
+    <div class="demo-controls">
+      <button class="demo-btn active" data-case="in">Лежи</button>
+      <button class="demo-btn" data-case="cross">Пресича</button>
+      <button class="demo-btn" data-case="parallel">Успоредна</button>
+    </div>
+    <div class="demo-info" id="demo3-info">
+      <h4>Правата лежи в равнината</h4>
+      <p>Две или повече общи точки. Всички точки на правата <em>p</em> са в равнината <em>λ</em>. Означаваме <strong>p ⊂ λ</strong>.</p>
+    </div>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr><th>Общи точки</th><th>Терминология</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Две или повече</td><td>Правата <em>лежи</em> в равнината. <strong>p ⊂ λ</strong></td></tr>
+      <tr><td>Точно една</td><td>Правата <em>пресича</em> равнината. Общата точка се нарича <strong>пробод</strong>.</td></tr>
+      <tr><td>Нула</td><td>Правата е <em>успоредна</em> на равнината. <strong>p ∥ λ</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="def-card">
+    <div class="def-label">Определение</div>
+    <p><span class="def-term">Права е успоредна на равнина</span>, ако няма обща точка с равнината.</p>
+  </div>
+
+  <div class="theorem-card">
+    <div class="theorem-label">Теорема · Критерий за успоредност</div>
+    <p class="theorem-body">Ако права, която <em>не лежи</em> в дадена равнина, е <em>успоредна</em> на някоя права от равнината, то тя е <em>успоредна</em> на равнината.</p>
+  </div>
+
+  <p style="color: var(--ink-soft); font-size: 0.9rem; margin-top: 1rem;">Този критерий е ключов: за да докажеш, че <em>p ∥ λ</em>, достатъчно е да намериш в <em>λ</em> една права, успоредна на <em>p</em>.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- Тест                                       -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="quiz">
+  <p class="section-label">Провери се</p>
+  <h2>Кратък тест · 7 въпроса</h2>
+  <p class="lead">Без бързане. След всеки отговор идва кратко обяснение.</p>
+
+  <div class="quiz" id="quizBox">
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div id="quizContent"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="next-up">Следва Модул 2 —<br><em>Перпендикулярност и проекции.</em></p>
+  <p class="progress">● ○ ○  ·  1 от 3</p>
+  <p class="heart">за Алиса · петък е близо · ти можеш</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- Three.js                                   -->
+<!-- ═══════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  // ═══ Общи утилити ═══════════════════════════
+  const INK = 0x1A1918;
+  const INK_FAINT = 0x8A8278;
+  const ACCENT = 0x2D5D5A;
+  const WARM = 0xB8512E;
+  const GOLD = 0xC89B3C;
+  const ACCENT_LIGHT = 0x6C9691;
+
+  function makeLabel(text, color = '#1A1918') {
+    const cnv = document.createElement('canvas');
+    cnv.width = 256; cnv.height = 256;
+    const ctx = cnv.getContext('2d');
+    ctx.font = 'bold 160px Georgia, serif';
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 128, 128);
+    const tex = new THREE.CanvasTexture(cnv);
+    tex.minFilter = THREE.LinearFilter;
+    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+    const spr = new THREE.Sprite(mat);
+    spr.scale.set(0.35, 0.35, 1);
+    return spr;
+  }
+
+  function makeEdge(p1, p2, color = INK, thickness = 0.018) {
+    const v1 = new THREE.Vector3().fromArray(p1);
+    const v2 = new THREE.Vector3().fromArray(p2);
+    const dir = new THREE.Vector3().subVectors(v2, v1);
+    const len = dir.length();
+    const geom = new THREE.CylinderGeometry(thickness, thickness, len, 10);
+    const mat = new THREE.MeshBasicMaterial({ color });
+    const mesh = new THREE.Mesh(geom, mat);
+    mesh.position.copy(v1).add(v2).multiplyScalar(0.5);
+    mesh.quaternion.setFromUnitVectors(
+      new THREE.Vector3(0, 1, 0),
+      dir.clone().normalize()
+    );
+    mesh.userData.p1 = v1;
+    mesh.userData.p2 = v2;
+    return mesh;
+  }
+
+  function makeVertex(p, color = INK) {
+    const geom = new THREE.SphereGeometry(0.035, 12, 12);
+    const mat = new THREE.MeshBasicMaterial({ color });
+    const mesh = new THREE.Mesh(geom, mat);
+    mesh.position.fromArray(p);
+    return mesh;
+  }
+
+  // Привязка вращения через pointer events (унифицированно для touch/mouse)
+  function attachRotation(canvas, group, opts = {}) {
+    const { autoRotate = 0.002 } = opts;
+    let dragging = false, lastX = 0, lastY = 0, userRotating = false;
+    let idleTimer = null;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      userRotating = true;
+      lastX = e.clientX; lastY = e.clientY;
+      if (idleTimer) clearTimeout(idleTimer);
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = (e.clientX - lastX) * 0.008;
+      const dy = (e.clientY - lastY) * 0.008;
+      group.rotation.y += dx;
+      group.rotation.x += dy;
+      group.rotation.x = Math.max(-Math.PI/2.2, Math.min(Math.PI/2.2, group.rotation.x));
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    const end = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => { userRotating = false; }, 2500);
+      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+    };
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+    canvas.addEventListener('pointerleave', end);
+
+    return {
+      autoStep: () => { if (!userRotating && autoRotate) group.rotation.y += autoRotate; }
+    };
+  }
+
+  function initRenderer(canvas, aspect = 1) {
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      renderer.setSize(rect.width, rect.height, false);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    return { renderer, resize };
+  }
+
+  // ═══ Вершины стандартного куба ═══════════════
+  const cubeVerts = {
+    A:  [-1, -1,  1],
+    B:  [ 1, -1,  1],
+    C:  [ 1, -1, -1],
+    D:  [-1, -1, -1],
+    A1: [-1,  1,  1],
+    B1: [ 1,  1,  1],
+    C1: [ 1,  1, -1],
+    D1: [-1,  1, -1],
+  };
+
+  const cubeEdges = [
+    ['A','B'], ['B','C'], ['C','D'], ['D','A'],
+    ['A1','B1'], ['B1','C1'], ['C1','D1'], ['D1','A1'],
+    ['A','A1'], ['B','B1'], ['C','C1'], ['D','D1'],
+  ];
+
+  function buildCube(parent, vertexLabels = true) {
+    const edgeMeshes = {};
+    for (const [a, b] of cubeEdges) {
+      const e = makeEdge(cubeVerts[a], cubeVerts[b], INK_FAINT, 0.012);
+      e.userData.key = a + b;
+      edgeMeshes[a + b] = e;
+      edgeMeshes[b + a] = e;
+      parent.add(e);
+    }
+    // полупрозрачные грани — помогают "читать" куб
+    const faceMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff, opacity: 0.06, transparent: true, side: THREE.DoubleSide, depthWrite: false
+    });
+    const faceGeom = new THREE.PlaneGeometry(2, 2);
+    const faces = [
+      { pos: [0, -1, 0], rot: [-Math.PI/2, 0, 0] },
+      { pos: [0,  1, 0], rot: [ Math.PI/2, 0, 0] },
+      { pos: [0, 0,  1], rot: [0, 0, 0] },
+      { pos: [0, 0, -1], rot: [0, Math.PI, 0] },
+      { pos: [ 1, 0, 0], rot: [0,  Math.PI/2, 0] },
+      { pos: [-1, 0, 0], rot: [0, -Math.PI/2, 0] },
+    ];
+    for (const f of faces) {
+      const m = new THREE.Mesh(faceGeom, faceMat);
+      m.position.fromArray(f.pos);
+      m.rotation.fromArray(f.rot);
+      parent.add(m);
+    }
+    // вершины + подписи
+    if (vertexLabels) {
+      for (const [name, pos] of Object.entries(cubeVerts)) {
+        parent.add(makeVertex(pos, INK));
+        const lbl = makeLabel(name.replace('1','₁'), '#1A1918');
+        const offset = new THREE.Vector3().fromArray(pos).normalize().multiplyScalar(0.25);
+        lbl.position.fromArray(pos).add(offset);
+        parent.add(lbl);
+      }
+    }
+    return edgeMeshes;
+  }
+
+  // ═══ ДЕМО 1: Три типа прави ══════════════════
+  function initDemo1() {
+    const canvas = document.getElementById('canvas1');
+    if (!canvas) return null;
+    const { renderer } = initRenderer(canvas);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    camera.position.set(3.8, 2.8, 4.5);
+    camera.lookAt(0, 0, 0);
+
+    const group = new THREE.Group();
+    scene.add(group);
+    const edges = buildCube(group);
+
+    // Прямая через 2 точки, как отдельный толстый cylinder
+    // Для "кръстосани" AB и CC₁ — сами рёбра куба
+    // Для "успоредни" AB и D₁C₁ — тоже рёбра куба
+    // Для "пресичащи" AB и BC — рёбра куба
+
+    // Подсвечиваем пары рёбер
+    const pairs = {
+      intersect: { a: 'AB', b: 'BC', aColor: WARM, bColor: GOLD },
+      parallel:  { a: 'AB', b: 'D1C1', aColor: WARM, bColor: GOLD },
+      skew:      { a: 'AB', b: 'CC1', aColor: WARM, bColor: GOLD },
+    };
+
+    function applyHighlight(type) {
+      // Сброс
+      for (const k of Object.keys(edges)) {
+        const e = edges[k];
+        e.material.color.setHex(INK_FAINT);
+        e.scale.x = 1; e.scale.z = 1;
+      }
+      const { a, b, aColor, bColor } = pairs[type];
+      const eA = edges[a], eB = edges[b];
+      if (eA) { eA.material = new THREE.MeshBasicMaterial({ color: aColor }); eA.scale.x = 1.8; eA.scale.z = 1.8; }
+      if (eB) { eB.material = new THREE.MeshBasicMaterial({ color: bColor }); eB.scale.x = 1.8; eB.scale.z = 1.8; }
+    }
+
+    applyHighlight('intersect');
+
+    const rot = attachRotation(canvas, group, { autoRotate: 0.002 });
+
+    function loop() {
+      rot.autoStep();
+      renderer.render(scene, camera);
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // Привязка кнопок
+    const info = document.getElementById('demo1-info');
+    const infoHTML = {
+      intersect: `<h4>Пресичащи се прави</h4><p>Правите <span class="pair warm">AB</span> и <span class="pair gold">BC</span> имат една обща точка — върха <strong>B</strong>. Те лежат в равнината <em>(ABC)</em>.</p>`,
+      parallel:  `<h4>Успоредни прави</h4><p>Правите <span class="pair warm">AB</span> и <span class="pair gold">D₁C₁</span> нямат обща точка, но лежат в една равнина. Те са <em>успоредни</em>.</p>`,
+      skew:      `<h4>Кръстосани прави</h4><p>Правите <span class="pair warm">AB</span> и <span class="pair gold">CC₁</span> нямат обща точка и <em>не лежат</em> в една равнина. Това е възможно само в пространството.</p>`,
+    };
+
+    document.querySelectorAll('#demo1 .demo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#demo1 .demo-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const type = btn.dataset.type;
+        applyHighlight(type);
+        info.innerHTML = infoHTML[type];
+      });
+    });
+  }
+
+  // ═══ ДЕМО 2: Ъгъл между кръстосани прави ═════
+  function initDemo2() {
+    const canvas = document.getElementById('canvas2');
+    if (!canvas) return null;
+    const { renderer } = initRenderer(canvas);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    camera.position.set(4, 2.8, 4.5);
+    camera.lookAt(0, 0, 0);
+
+    const group = new THREE.Group();
+    scene.add(group);
+    const edges = buildCube(group);
+
+    // Подсвечиваем AB и CC1
+    const edgeAB = edges['AB'];
+    const edgeCC1 = edges['CC1'];
+    edgeAB.material = new THREE.MeshBasicMaterial({ color: WARM });
+    edgeAB.scale.x = 1.8; edgeAB.scale.z = 1.8;
+    edgeCC1.material = new THREE.MeshBasicMaterial({ color: GOLD });
+    edgeCC1.scale.x = 1.8; edgeCC1.scale.z = 1.8;
+
+    // Элементы шагов 2 и 3 — прямая параллельна CC₁ через точку на AB (скажем, середина)
+    // Точка O = середина AB = (0, -1, 1)
+    const O = new THREE.Vector3(0, -1, 1);
+    // Параллель к CC1 через O — вертикальная прямая
+    const parallelLine = makeEdge([O.x, O.y, O.z], [O.x, O.y + 2, O.z], GOLD, 0.018);
+    parallelLine.visible = false;
+    group.add(parallelLine);
+
+    // Точка O
+    const pointO = makeVertex([O.x, O.y, O.z], WARM);
+    pointO.scale.set(1.3, 1.3, 1.3);
+    pointO.visible = false;
+    group.add(pointO);
+
+    // Label "O"
+    const labelO = makeLabel('O', '#B8512E');
+    labelO.position.set(O.x - 0.2, O.y - 0.15, O.z + 0.1);
+    labelO.visible = false;
+    group.add(labelO);
+
+    // Дуга угла — между AB (направление (1,0,0)) и параллелью (направление (0,1,0)) через точку O
+    // Это прямой угол 90°
+    const arcGroup = new THREE.Group();
+    arcGroup.visible = false;
+    const arcPoints = [];
+    const R = 0.35;
+    for (let i = 0; i <= 16; i++) {
+      const t = i / 16;
+      const ang = t * Math.PI / 2;
+      // В плоскости, содержащей AB (вдоль X) и параллель (вдоль Y), в точке O
+      arcPoints.push(new THREE.Vector3(
+        O.x + R * Math.cos(ang),
+        O.y + R * Math.sin(ang),
+        O.z
+      ));
+    }
+    const arcGeom = new THREE.BufferGeometry().setFromPoints(arcPoints);
+    const arcMat = new THREE.LineBasicMaterial({ color: ACCENT, linewidth: 3 });
+    const arcLine = new THREE.Line(arcGeom, arcMat);
+    arcGroup.add(arcLine);
+
+    // Маленький квадрат в углу (прямой угол)
+    const sqSize = 0.12;
+    const sqPoints = [
+      new THREE.Vector3(O.x + sqSize, O.y, O.z),
+      new THREE.Vector3(O.x + sqSize, O.y + sqSize, O.z),
+      new THREE.Vector3(O.x, O.y + sqSize, O.z),
+    ];
+    const sqGeom = new THREE.BufferGeometry().setFromPoints(sqPoints);
+    const sqLine = new THREE.Line(sqGeom, new THREE.LineBasicMaterial({ color: ACCENT }));
+    arcGroup.add(sqLine);
+
+    // Label "90°"
+    const label90 = makeLabel('90°', '#2D5D5A');
+    label90.scale.set(0.5, 0.5, 1);
+    label90.position.set(O.x + 0.35, O.y + 0.35, O.z);
+    arcGroup.add(label90);
+
+    group.add(arcGroup);
+
+    function setStep(step) {
+      parallelLine.visible = (step >= 2);
+      pointO.visible = (step >= 2);
+      labelO.visible = (step >= 2);
+      arcGroup.visible = (step >= 3);
+    }
+    setStep(1);
+
+    const rot = attachRotation(canvas, group, { autoRotate: 0.0015 });
+
+    function loop() {
+      rot.autoStep();
+      renderer.render(scene, camera);
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    const info = document.getElementById('demo2-info');
+    const infoHTML = {
+      1: `<h4>Стъпка 1 · Кръстосани прави</h4><p>Ръбът <span class="pair warm">AB</span> и ръбът <span class="pair gold">CC₁</span> са <em>кръстосани</em> — не лежат в една равнина.</p>`,
+      2: `<h4>Стъпка 2 · Успоредна през точка</h4><p>Избираме точка <strong>O</strong> върху <span class="pair warm">AB</span>. През нея прекарваме права, <em>успоредна</em> на <span class="pair gold">CC₁</span>.</p>`,
+      3: `<h4>Стъпка 3 · Ъгълът</h4><p>Ъгълът между двете пресичащи се в <strong>O</strong> прави <em>е</em> ъгълът между кръстосаните. Тук е <strong>90°</strong> — следователно <em>AB ⊥ CC₁</em>.</p>`,
+    };
+
+    document.querySelectorAll('#demo2 .demo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#demo2 .demo-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const step = parseInt(btn.dataset.step, 10);
+        setStep(step);
+        info.innerHTML = infoHTML[step];
+      });
+    });
+  }
+
+  // ═══ ДЕМО 3: Права и равнина ═════════════════
+  function initDemo3() {
+    const canvas = document.getElementById('canvas3');
+    if (!canvas) return null;
+    const { renderer } = initRenderer(canvas);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    camera.position.set(3, 2.5, 4);
+    camera.lookAt(0, 0, 0);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // Плоскость λ (lambda) как параллелограмм
+    const planeSize = 2.6;
+    const planeGeom = new THREE.PlaneGeometry(planeSize, planeSize);
+    const planeMat = new THREE.MeshBasicMaterial({
+      color: ACCENT_LIGHT, opacity: 0.22, transparent: true, side: THREE.DoubleSide
+    });
+    const plane = new THREE.Mesh(planeGeom, planeMat);
+    plane.rotation.x = -Math.PI / 2;
+    group.add(plane);
+
+    // Контур плоскости
+    const edgeW = planeSize / 2;
+    const planeOutlinePts = [
+      [-edgeW, 0, -edgeW], [ edgeW, 0, -edgeW],
+      [ edgeW, 0,  edgeW], [-edgeW, 0,  edgeW],
+      [-edgeW, 0, -edgeW]
+    ];
+    const outlineGeom = new THREE.BufferGeometry().setFromPoints(
+      planeOutlinePts.map(p => new THREE.Vector3(...p))
+    );
+    const outline = new THREE.Line(outlineGeom, new THREE.LineBasicMaterial({ color: ACCENT }));
+    group.add(outline);
+
+    // Подпись λ
+    const labelLambda = makeLabel('λ', '#2D5D5A');
+    labelLambda.position.set(edgeW - 0.1, 0.05, edgeW - 0.1);
+    labelLambda.scale.set(0.5, 0.5, 1);
+    group.add(labelLambda);
+
+    // Прямая p — динамически меняется
+    const lineGroup = new THREE.Group();
+    group.add(lineGroup);
+
+    // Пробод (точка пересечения — для случая "cross")
+    const prbod = makeVertex([0, 0, 0], WARM);
+    prbod.scale.set(1.4, 1.4, 1.4);
+    prbod.visible = false;
+    group.add(prbod);
+
+    // Подпись p
+    const labelP = makeLabel('p', '#B8512E');
+    labelP.scale.set(0.4, 0.4, 1);
+    group.add(labelP);
+
+    function setCase(c) {
+      // Очистить старую прямую
+      while (lineGroup.children.length) {
+        lineGroup.remove(lineGroup.children[0]);
+      }
+      prbod.visible = false;
+
+      if (c === 'in') {
+        // лежи — в плоскости, идёт по z=0, по диагонали
+        const l = makeEdge([-1.2, 0.01, -0.8], [1.2, 0.01, 0.8], WARM, 0.022);
+        lineGroup.add(l);
+        labelP.position.set(1.3, 0.15, 0.9);
+      } else if (c === 'cross') {
+        // пересекает в точке (0,0,0), под углом
+        const l = makeEdge([-0.8, -1.1, -0.5], [0.8, 1.1, 0.5], WARM, 0.022);
+        lineGroup.add(l);
+        prbod.visible = true;
+        prbod.position.set(0, 0, 0);
+        labelP.position.set(0.9, 1.2, 0.5);
+      } else if (c === 'parallel') {
+        // параллельна: выше плоскости, идёт по диагонали
+        const l = makeEdge([-1.2, 0.7, -0.8], [1.2, 0.7, 0.8], WARM, 0.022);
+        lineGroup.add(l);
+        labelP.position.set(1.3, 0.85, 0.9);
+      }
+    }
+    setCase('in');
+
+    const rot = attachRotation(canvas, group, { autoRotate: 0.0015 });
+
+    function loop() {
+      rot.autoStep();
+      renderer.render(scene, camera);
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    const info = document.getElementById('demo3-info');
+    const infoHTML = {
+      in:       `<h4>Правата лежи в равнината</h4><p>Две или повече общи точки. Всички точки на правата <em>p</em> са в равнината <em>λ</em>. Означаваме <strong>p ⊂ λ</strong>.</p>`,
+      cross:    `<h4>Правата пресича равнината</h4><p>Точно <em>една</em> обща точка — тя се нарича <strong>пробод</strong>. Правата не е в равнината и не е успоредна на нея.</p>`,
+      parallel: `<h4>Правата е успоредна на равнината</h4><p>Нула общи точки. Правата <em>p</em> и равнината <em>λ</em> не се пресичат. Означаваме <strong>p ∥ λ</strong>.</p>`,
+    };
+
+    document.querySelectorAll('#demo3 .demo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#demo3 .demo-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const c = btn.dataset.case;
+        setCase(c);
+        info.innerHTML = infoHTML[c];
+      });
+    });
+  }
+
+  // Инициализируем демо после загрузки Three.js
+  if (typeof THREE !== 'undefined') {
+    initDemo1();
+    initDemo2();
+    initDemo3();
+  } else {
+    window.addEventListener('load', () => {
+      initDemo1();
+      initDemo2();
+      initDemo3();
+    });
+  }
+
+  // ═══════════════════════════════════════════
+  // КВИЗ
+  // ═══════════════════════════════════════════
+  const quizData = [
+    {
+      q: 'Колко общи точки имат пресичащи се прави в пространството?',
+      options: ['Нула', 'Точно една', 'Точно две', 'Безкрайно много'],
+      correct: 1,
+      explain: 'Пресичащите се прави имат точно <em>една</em> обща точка. Ако имаха две — те биха съвпадали (аксиомата за две точки).'
+    },
+    {
+      q: 'В куб ABCDA₁B₁C₁D₁ какви са правите AB и CC₁?',
+      options: ['Пресичащи се', 'Успоредни', 'Кръстосани', 'Съвпадат'],
+      correct: 2,
+      explain: 'Те не лежат в една равнина (единствената равнина, съдържаща AB, е <em>(ABCD)</em>, но CC₁ не е в нея), така че са <em>кръстосани</em>.'
+    },
+    {
+      q: 'Кое твърдение НЕ е вярно за успоредни прави в пространството?',
+      options: [
+        'Лежат в една равнина',
+        'Нямат обща точка',
+        'През дадена точка извън правата минава само една успоредна',
+        'Две прави, успоредни на трета, задължително съвпадат'
+      ],
+      correct: 3,
+      explain: 'По теорема 2: ако две прави са поотделно успоредни на трета, те <em>или съвпадат, или са успоредни</em> помежду си. Не е задължително да съвпадат.'
+    },
+    {
+      q: 'Каква е мярката на ъгъла между две перпендикулярни прави?',
+      options: ['0°', '45°', '90°', 'Между 0° и 180°'],
+      correct: 2,
+      explain: 'По определение — две прави са перпендикулярни, ако ъгълът между тях е <em>90°</em>. Могат да бъдат пресичащи се или кръстосани.'
+    },
+    {
+      q: 'Правата p и равнината λ имат точно една обща точка. Как се казва тя?',
+      options: ['Пресечница', 'Пробод', 'Проекция', 'Център'],
+      correct: 1,
+      explain: 'Общата точка на правата и равнината, когато те се пресичат, се нарича <strong>пробод</strong>.'
+    },
+    {
+      q: 'Какъв е критерият за успоредност на права и равнина?',
+      options: [
+        'Правата да има поне една обща точка с равнината',
+        'Правата да е успоредна на някоя права от равнината (и да не лежи в нея)',
+        'Правата да е перпендикулярна на равнината',
+        'Правата да лежи в друга равнина'
+      ],
+      correct: 1,
+      explain: 'Ако права <em>не лежи</em> в равнината и е <em>успоредна</em> на някоя права от равнината — то тя е успоредна на цялата равнина.'
+    },
+    {
+      q: 'Колко общи точки има права с равнина, в която тя лежи?',
+      options: ['Нула', 'Точно една', 'Точно две', 'Всички точки на правата'],
+      correct: 3,
+      explain: 'Когато <em>p ⊂ λ</em>, всяка точка на правата е също точка на равнината — значи общи точки са <em>всички</em> точки на правата (две или повече).'
+    },
+  ];
+
+  let qi = 0;
+  let score = 0;
+  const progressEl = document.getElementById('quizProgress');
+  const contentEl = document.getElementById('quizContent');
+
+  function renderProgress() {
+    progressEl.innerHTML = '';
+    for (let i = 0; i < quizData.length; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'quiz-dot';
+      if (i < qi) dot.classList.add('done');
+      else if (i === qi) dot.classList.add('active');
+      progressEl.appendChild(dot);
+    }
+  }
+
+  function renderQuestion() {
+    if (qi >= quizData.length) return renderResult();
+    renderProgress();
+    const d = quizData[qi];
+    contentEl.innerHTML = `
+      <div class="quiz-question">${d.q}</div>
+      <div class="quiz-options" id="opts"></div>
+      <div class="quiz-feedback" id="fb"></div>
+      <button class="quiz-next" id="nextBtn">Нататък →</button>
+    `;
+    const opts = document.getElementById('opts');
+    d.options.forEach((txt, i) => {
+      const b = document.createElement('button');
+      b.className = 'quiz-option';
+      b.textContent = txt;
+      b.addEventListener('click', () => handleAnswer(i, b));
+      opts.appendChild(b);
+    });
+  }
+
+  function handleAnswer(i, btnEl) {
+    const d = quizData[qi];
+    const allBtns = document.querySelectorAll('.quiz-option');
+    allBtns.forEach(b => { b.disabled = true; });
+    const correctBtn = allBtns[d.correct];
+    correctBtn.classList.add('correct');
+    if (i === d.correct) {
+      score++;
+    } else {
+      btnEl.classList.add('wrong');
+    }
+    const fb = document.getElementById('fb');
+    fb.innerHTML = (i === d.correct ? '<strong style="color:var(--accent);">Точно така!</strong> ' : '<strong style="color:var(--warm);">Не съвсем. </strong> ') + d.explain;
+    fb.classList.add('show');
+    const nextBtn = document.getElementById('nextBtn');
+    nextBtn.classList.add('show');
+    nextBtn.textContent = (qi === quizData.length - 1) ? 'Виж резултата →' : 'Нататък →';
+    nextBtn.addEventListener('click', () => {
+      qi++;
+      renderQuestion();
+    });
+  }
+
+  function renderResult() {
+    renderProgress();
+    const msgs = [
+      'Време е за повторение.',
+      'Добро начало — прочети пак теоремите.',
+      'Добре! Още малко шлифовка.',
+      'Отлично разбиране.',
+      'Перфектно. Готова си.'
+    ];
+    const pct = score / quizData.length;
+    let msgIdx = 0;
+    if (pct >= 1) msgIdx = 4;
+    else if (pct >= 0.85) msgIdx = 3;
+    else if (pct >= 0.6) msgIdx = 2;
+    else if (pct >= 0.3) msgIdx = 1;
+    contentEl.innerHTML = `
+      <div class="quiz-result">
+        <div class="score">${score}<em>/${quizData.length}</em></div>
+        <div class="msg">${msgs[msgIdx]}</div>
+        <button id="restartBtn">Опитай пак</button>
+      </div>
+    `;
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      qi = 0; score = 0; renderQuestion();
+    });
+  }
+
+  renderQuestion();
+
+})();
+</script>
+</body>
+</html>
